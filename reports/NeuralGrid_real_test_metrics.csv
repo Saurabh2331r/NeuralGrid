@@ -1,0 +1,14 @@
+task,unit,method,n,MAE,RMSE,MAPE_percent,backtest
+five_minute_demand,MW,weekly_naive,56454,1112.1672871075934,1547.0539025502342,27.52654556819686,observed-weather backtest
+five_minute_demand,MW,demand_calendar_xgb,56454,583.7120356437874,803.0179855065967,12.954951053739999,observed-weather backtest
+five_minute_demand,MW,weather_xgb,56454,553.3791697581458,766.1731307281264,12.602703225877928,observed-weather backtest
+curve_derived_peak,MW,weekly_naive,4,1844.2625244140627,2126.3673945025216,24.220026560988657,observed-weather backtest
+curve_derived_peak,MW,demand_calendar_xgb,4,973.9660156250002,991.1104928903794,12.572973246635598,observed-weather backtest
+curve_derived_peak,MW,weather_xgb,4,1157.3667724609377,1166.9965538814208,15.052190894362733,observed-weather backtest
+curve_derived_energy,MU,weekly_naive,4,35.96460261678058,42.812041929987195,23.98399991624984,observed-weather backtest
+curve_derived_energy,MU,demand_calendar_xgb,4,12.855866578572574,13.506968638098312,8.37628651460146,observed-weather backtest
+curve_derived_energy,MU,weather_xgb,4,14.674548295491519,14.90839205813687,9.663899082897304,observed-weather backtest
+separate_daily_peak,MW,weekly_naive,309,591.0582524271845,792.1060596338964,9.973275582222572,observed-weather backtest
+separate_daily_peak,MW,weather_xgb,309,228.21491959951456,289.2048469584788,3.8973708229484005,observed-weather backtest
+separate_daily_energy,MU,weekly_naive,309,10.976666676049092,14.992822078636067,9.17800420173049,observed-weather backtest
+separate_daily_energy,MU,weather_xgb,309,3.767215967270934,4.914160060803841,3.2391843962849984,observed-weather backtest

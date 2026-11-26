@@ -1,0 +1,81 @@
+﻿column_name,description,unit_or_values,role,notes
+date,Calendar date,YYYY-MM-DD,Join key,Local date; weather source timezone Asia/Kolkata
+year,Calendar year,year,Calendar feature,Derived from date
+quarter,Calendar quarter,1-4,Calendar feature,Derived from date
+month,Calendar month number,1-12,Calendar feature,Derived from date
+month_name,Calendar month name,text,Calendar feature,Derived from date
+week_of_year,ISO week number,1-53,Calendar feature,Monday-based ISO week
+day_of_month,Day number in month,1-31,Calendar feature,Derived from date
+day_of_year,Day number in year,1-366,Calendar feature,Derived from date
+day_of_week,Weekday number,0=Monday to 6=Sunday,Calendar feature,Derived from date
+day_name,Weekday name,text,Calendar feature,Derived from date
+is_weekend,Weekend indicator,0/1,Calendar feature,Saturday or Sunday
+is_month_start,First day of month indicator,0/1,Calendar feature,Derived from date
+is_month_end,Last day of month indicator,0/1,Calendar feature,Derived from date
+day_of_week_sin,Cyclic weekday sine,unitless,Calendar feature,Encodes cyclical weekly pattern
+day_of_week_cos,Cyclic weekday cosine,unitless,Calendar feature,Encodes cyclical weekly pattern
+day_of_year_sin,Cyclic annual sine,unitless,Calendar feature,Encodes annual seasonality
+day_of_year_cos,Cyclic annual cosine,unitless,Calendar feature,Encodes annual seasonality
+state,State/territory selection,text,Source field,Filtered to Delhi
+region,Region identifier in source,text,Source field,Preserved from study3_states
+has_demand_record,Delhi demand record exists for date,0/1,Data quality,0 means demand source has no row for the date
+has_peak_demand_target,Peak demand value is present,0/1,Data quality,Target missingness flag
+has_energy_target,Daily energy value is present,0/1,Data quality,Target missingness flag
+peak_demand_met_mw,Maximum demand met,MW,Target,Original max_demand_met_mw; do not treat same-day as an input when predicting it
+energy_met_mu,Daily energy met,MU,Target,Original energy_met_mu; MU = million units as named in source
+shortage_at_peak_mw,Shortage at maximum demand,MW,Operational measure,Original shortage_max_demand_mw
+drawal_schedule_mu,Drawal schedule,MU,Operational measure,Original drawal_schedule_mu
+overdrawal_underdrawal_mu,Overdrawal/underdrawal,MU,Operational measure,Original od_ud_mu
+maximum_overdrawal_mw,Maximum overdrawal,MW,Operational measure,Original max_od_mw; has missing values
+energy_shortage_mu,Energy shortage,MU,Operational measure,Original energy_shortage_mu
+weather_hour_count,Hourly weather observations on date,hours,Data quality,A complete day has 24 observations
+weather_is_full_day,Weather day is complete,0/1,Data quality,1 only when 24 hourly records exist
+temp_mean_c,Daily mean air temperature,°C,Weather feature,Mean of hourly temperature
+temp_min_c,Daily minimum air temperature,°C,Weather feature,Minimum of hourly temperature
+temp_max_c,Daily maximum air temperature,°C,Weather feature,Maximum of hourly temperature
+temp_range_c,Daily temperature range,°C,Weather feature,Daily maximum minus daily minimum
+dew_point_mean_c,Daily mean dew point,°C,Weather feature,Mean of hourly dew point
+relative_humidity_mean_pct,Daily mean relative humidity,%,Weather feature,Mean of hourly relative humidity
+relative_humidity_min_pct,Daily minimum relative humidity,%,Weather feature,Minimum of hourly relative humidity
+relative_humidity_max_pct,Daily maximum relative humidity,%,Weather feature,Maximum of hourly relative humidity
+wind_speed_mean_kmh,Daily mean wind speed,km/h,Weather feature,Mean of hourly wind speed
+wind_speed_max_kmh,Daily maximum wind speed,km/h,Weather feature,Maximum of hourly wind speed
+surface_pressure_mean_hpa,Daily mean surface pressure,hPa,Weather feature,Mean of hourly surface pressure
+wind_direction_mean_deg,Circular mean wind direction,degrees,Weather feature,Computed with sine/cosine to handle 0°/360° wrap-around
+wind_direction_sin,Mean sine of wind direction,unitless,Weather feature,Circular encoding
+wind_direction_cos,Mean cosine of wind direction,unitless,Weather feature,Circular encoding
+precipitation_sum_mm,Daily total precipitation,mm,Weather feature,Sum of hourly precipitation
+cloud_cover_mean_pct,Daily mean cloud cover,%,Weather feature,Mean of hourly cloud cover
+shortwave_radiation_sum_wh_m2,Daily sum of hourly shortwave radiation,Wh/m²,Weather feature,Sum of hourly values
+peak_demand_lag_1d,Past peak demand 1 calendar day(s) earlier,MW,Lag feature,Strict calendar-day lag; stays blank when that exact prior date has no target value
+peak_demand_lag_2d,Past peak demand 2 calendar day(s) earlier,MW,Lag feature,Strict calendar-day lag; stays blank when that exact prior date has no target value
+peak_demand_lag_3d,Past peak demand 3 calendar day(s) earlier,MW,Lag feature,Strict calendar-day lag; stays blank when that exact prior date has no target value
+peak_demand_lag_7d,Past peak demand 7 calendar day(s) earlier,MW,Lag feature,Strict calendar-day lag; stays blank when that exact prior date has no target value
+peak_demand_lag_14d,Past peak demand 14 calendar day(s) earlier,MW,Lag feature,Strict calendar-day lag; stays blank when that exact prior date has no target value
+peak_demand_lag_28d,Past peak demand 28 calendar day(s) earlier,MW,Lag feature,Strict calendar-day lag; stays blank when that exact prior date has no target value
+peak_demand_rolling_7d_count,Number of available past peak demand values in previous 7 days,days,Rolling-history quality,Counts only valid prior target observations
+peak_demand_rolling_7d_mean,Mean past peak demand over previous 7 days,MW,Lag feature,Uses only dates before the current date; minimum valid observations required
+peak_demand_rolling_7d_std,Population standard deviation over previous 7 days,MW,Lag feature,Uses only dates before the current date; minimum valid observations required
+peak_demand_rolling_14d_count,Number of available past peak demand values in previous 14 days,days,Rolling-history quality,Counts only valid prior target observations
+peak_demand_rolling_14d_mean,Mean past peak demand over previous 14 days,MW,Lag feature,Uses only dates before the current date; minimum valid observations required
+peak_demand_rolling_14d_std,Population standard deviation over previous 14 days,MW,Lag feature,Uses only dates before the current date; minimum valid observations required
+peak_demand_rolling_28d_count,Number of available past peak demand values in previous 28 days,days,Rolling-history quality,Counts only valid prior target observations
+peak_demand_rolling_28d_mean,Mean past peak demand over previous 28 days,MW,Lag feature,Uses only dates before the current date; minimum valid observations required
+peak_demand_rolling_28d_std,Population standard deviation over previous 28 days,MW,Lag feature,Uses only dates before the current date; minimum valid observations required
+energy_met_lag_1d,Past daily energy met 1 calendar day(s) earlier,MU,Lag feature,Strict calendar-day lag; stays blank when that exact prior date has no target value
+energy_met_lag_2d,Past daily energy met 2 calendar day(s) earlier,MU,Lag feature,Strict calendar-day lag; stays blank when that exact prior date has no target value
+energy_met_lag_3d,Past daily energy met 3 calendar day(s) earlier,MU,Lag feature,Strict calendar-day lag; stays blank when that exact prior date has no target value
+energy_met_lag_7d,Past daily energy met 7 calendar day(s) earlier,MU,Lag feature,Strict calendar-day lag; stays blank when that exact prior date has no target value
+energy_met_lag_14d,Past daily energy met 14 calendar day(s) earlier,MU,Lag feature,Strict calendar-day lag; stays blank when that exact prior date has no target value
+energy_met_lag_28d,Past daily energy met 28 calendar day(s) earlier,MU,Lag feature,Strict calendar-day lag; stays blank when that exact prior date has no target value
+energy_met_rolling_7d_count,Number of available past daily energy met values in previous 7 days,days,Rolling-history quality,Counts only valid prior target observations
+energy_met_rolling_7d_mean,Mean past daily energy met over previous 7 days,MU,Lag feature,Uses only dates before the current date; minimum valid observations required
+energy_met_rolling_7d_std,Population standard deviation over previous 7 days,MU,Lag feature,Uses only dates before the current date; minimum valid observations required
+energy_met_rolling_14d_count,Number of available past daily energy met values in previous 14 days,days,Rolling-history quality,Counts only valid prior target observations
+energy_met_rolling_14d_mean,Mean past daily energy met over previous 14 days,MU,Lag feature,Uses only dates before the current date; minimum valid observations required
+energy_met_rolling_14d_std,Population standard deviation over previous 14 days,MU,Lag feature,Uses only dates before the current date; minimum valid observations required
+energy_met_rolling_28d_count,Number of available past daily energy met values in previous 28 days,days,Rolling-history quality,Counts only valid prior target observations
+energy_met_rolling_28d_mean,Mean past daily energy met over previous 28 days,MU,Lag feature,Uses only dates before the current date; minimum valid observations required
+energy_met_rolling_28d_std,Population standard deviation over previous 28 days,MU,Lag feature,Uses only dates before the current date; minimum valid observations required
+peak_model_ready,Peak demand row meets lag requirements,0/1,Model quality,"1 only if target, full weather, and every selected peak-model feature are present."
+energy_model_ready,Energy row meets lag requirements,0/1,Model quality,"1 only if target, full weather, and every selected energy-model feature are present."

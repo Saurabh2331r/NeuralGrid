@@ -1,0 +1,7 @@
+streamlit==1.67.0
+pandas==2.2.3
+numpy==2.3.5
+plotly==6.9.0
+xgboost==3.4.1
+scikit-learn>=1.6,<2
+tzdata>=2025.2

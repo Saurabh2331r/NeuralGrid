@@ -1,0 +1,258 @@
+{
+  "timezone": "Asia/Kolkata",
+  "curve_frequency": "5min",
+  "slots_per_day": 288,
+  "input_units": {
+    "demand": "MW",
+    "temp": "C",
+    "dwpt": "C",
+    "rhum": "%",
+    "wdir": "degrees",
+    "wspd": "km/h",
+    "pres": "hPa"
+  },
+  "cutoff": "00:00 IST on target date; all demand strictly before cutoff",
+  "curve_lag_days": [
+    1,
+    2,
+    7,
+    14
+  ],
+  "curve_cutoff_lag_slots": [
+    1,
+    2,
+    3,
+    12
+  ],
+  "curve_rolling_slots": [
+    3,
+    12,
+    288
+  ],
+  "daily_lag_days": [
+    1,
+    2,
+    7,
+    14
+  ],
+  "daily_rolling_days": [
+    3,
+    7,
+    14
+  ],
+  "rolling_std_ddof": 0,
+  "weather_hourly_mapping": "hold each hourly value across its 12 slots, encode direction as sin/cos",
+  "missing_training_features": "XGBoost native NaN; demand targets and common baseline required",
+  "daily_weather_fields": [
+    "cloud_cover_mean_pct",
+    "dew_point_mean_c",
+    "precipitation_sum_mm",
+    "relative_humidity_max_pct",
+    "relative_humidity_mean_pct",
+    "relative_humidity_min_pct",
+    "shortwave_radiation_sum_wh_m2",
+    "surface_pressure_mean_hpa",
+    "temp_max_c",
+    "temp_mean_c",
+    "temp_min_c",
+    "temp_range_c",
+    "wind_direction_cos_sin",
+    "wind_direction_cos_cos",
+    "wind_direction_mean_deg_sin",
+    "wind_direction_mean_deg_cos",
+    "wind_direction_sin_sin",
+    "wind_direction_sin_cos",
+    "wind_speed_max_kmh",
+    "wind_speed_mean_kmh"
+  ],
+  "daily_targets": {
+    "peak": [
+      "peak_demand_met_mw",
+      "MW"
+    ],
+    "energy": [
+      "energy_met_mu",
+      "MU"
+    ]
+  },
+  "feature_order": {
+    "curve_weather_xgb": [
+      "slot_sin",
+      "slot_cos",
+      "dow",
+      "weekend",
+      "month",
+      "year_sin",
+      "year_cos",
+      "demand_lag_1d",
+      "demand_lag_2d",
+      "demand_lag_7d",
+      "demand_lag_14d",
+      "cutoff_lag_1",
+      "cutoff_lag_2",
+      "cutoff_lag_3",
+      "cutoff_lag_12",
+      "moving_avg_3",
+      "cutoff_std_3",
+      "cutoff_mean_12",
+      "cutoff_std_12",
+      "cutoff_mean_288",
+      "cutoff_std_288",
+      "temp",
+      "dwpt",
+      "rhum",
+      "wspd",
+      "pres",
+      "wdir_sin",
+      "wdir_cos"
+    ],
+    "curve_demand_calendar_xgb": [
+      "slot_sin",
+      "slot_cos",
+      "dow",
+      "weekend",
+      "month",
+      "year_sin",
+      "year_cos",
+      "demand_lag_1d",
+      "demand_lag_2d",
+      "demand_lag_7d",
+      "demand_lag_14d",
+      "cutoff_lag_1",
+      "cutoff_lag_2",
+      "cutoff_lag_3",
+      "cutoff_lag_12",
+      "moving_avg_3",
+      "cutoff_std_3",
+      "cutoff_mean_12",
+      "cutoff_std_12",
+      "cutoff_mean_288",
+      "cutoff_std_288"
+    ],
+    "daily_peak_weather_xgb": [
+      "dow",
+      "weekend",
+      "month",
+      "year_sin",
+      "year_cos",
+      "demand_lag_1d",
+      "demand_lag_2d",
+      "demand_lag_7d",
+      "demand_lag_14d",
+      "previous_mean_3d",
+      "previous_std_3d",
+      "previous_mean_7d",
+      "previous_std_7d",
+      "previous_mean_14d",
+      "previous_std_14d",
+      "cloud_cover_mean_pct",
+      "dew_point_mean_c",
+      "precipitation_sum_mm",
+      "relative_humidity_max_pct",
+      "relative_humidity_mean_pct",
+      "relative_humidity_min_pct",
+      "shortwave_radiation_sum_wh_m2",
+      "surface_pressure_mean_hpa",
+      "temp_max_c",
+      "temp_mean_c",
+      "temp_min_c",
+      "temp_range_c",
+      "wind_direction_cos_sin",
+      "wind_direction_cos_cos",
+      "wind_direction_mean_deg_sin",
+      "wind_direction_mean_deg_cos",
+      "wind_direction_sin_sin",
+      "wind_direction_sin_cos",
+      "wind_speed_max_kmh",
+      "wind_speed_mean_kmh"
+    ],
+    "daily_energy_weather_xgb": [
+      "dow",
+      "weekend",
+      "month",
+      "year_sin",
+      "year_cos",
+      "demand_lag_1d",
+      "demand_lag_2d",
+      "demand_lag_7d",
+      "demand_lag_14d",
+      "previous_mean_3d",
+      "previous_std_3d",
+      "previous_mean_7d",
+      "previous_std_7d",
+      "previous_mean_14d",
+      "previous_std_14d",
+      "cloud_cover_mean_pct",
+      "dew_point_mean_c",
+      "precipitation_sum_mm",
+      "relative_humidity_max_pct",
+      "relative_humidity_mean_pct",
+      "relative_humidity_min_pct",
+      "shortwave_radiation_sum_wh_m2",
+      "surface_pressure_mean_hpa",
+      "temp_max_c",
+      "temp_mean_c",
+      "temp_min_c",
+      "temp_range_c",
+      "wind_direction_cos_sin",
+      "wind_direction_cos_cos",
+      "wind_direction_mean_deg_sin",
+      "wind_direction_mean_deg_cos",
+      "wind_direction_sin_sin",
+      "wind_direction_sin_cos",
+      "wind_speed_max_kmh",
+      "wind_speed_mean_kmh"
+    ]
+  },
+  "backtest": "observed-weather backtest",
+  "xgboost_version": "3.4.1",
+  "latest_daily_actual": {
+    "peak": "2026-09-29 00:00:00+05:30",
+    "energy": "2026-09-29 00:00:00+05:30"
+  },
+  "split_dates": {
+    "curve": {
+      "train": [
+        "2021-01-08",
+        "2023-10-09"
+      ],
+      "validation": [
+        "2023-10-10",
+        "2024-05-15"
+      ],
+      "test": [
+        "2024-05-16",
+        "2024-12-12"
+      ]
+    },
+    "peak": {
+      "train": [
+        "2021-01-08",
+        "2025-01-15"
+      ],
+      "validation": [
+        "2025-01-16",
+        "2025-11-24"
+      ],
+      "test": [
+        "2025-11-25",
+        "2026-09-29"
+      ]
+    },
+    "energy": {
+      "train": [
+        "2021-01-08",
+        "2025-01-15"
+      ],
+      "validation": [
+        "2025-01-16",
+        "2025-11-24"
+      ],
+      "test": [
+        "2025-11-25",
+        "2026-09-29"
+      ]
+    }
+  },
+  "synthetic_training": false
+}

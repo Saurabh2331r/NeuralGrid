@@ -1,0 +1,2 @@
+date,source,peak_mw,peak_time_ist,energy_mu,load_factor_percent
+2024-06-17,real_observed_weather_backtest,6989.19140625,2024-06-17T16:05:00+05:30,149.75069,89.275154

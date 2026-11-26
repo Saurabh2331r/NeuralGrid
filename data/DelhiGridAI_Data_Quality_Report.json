@@ -1,0 +1,48 @@
+{
+  "dataset_name": "DelhiGridAI detailed daily demand and weather dataset",
+  "demand_source_file": "study3_states(1).csv",
+  "weather_source_file": "open-meteo-28.58N77.19E214m(1).csv",
+  "weather_location": {
+    "latitude": "28.576448",
+    "longitude": "77.18678",
+    "elevation_m": "214.0",
+    "timezone": "Asia/Kolkata",
+    "utc_offset_seconds": "19800"
+  },
+  "date_coverage": {
+    "integrated_start": "2021-01-01",
+    "integrated_end": "2026-10-24",
+    "demand_start": "2018-12-31",
+    "demand_end": "2026-09-29",
+    "weather_start": "2021-01-01",
+    "weather_end": "2026-10-24"
+  },
+  "record_counts": {
+    "daily_calendar_rows": 2123,
+    "delhi_demand_records_in_source": 2760,
+    "dates_with_demand_records_in_integrated_range": 2082,
+    "dates_without_demand_records_in_integrated_range": 41,
+    "weather_daily_records": 2123,
+    "peak_model_ready_rows": 1977,
+    "energy_model_ready_rows": 1977
+  },
+  "quality_checks": {
+    "duplicate_delhi_demand_dates": 0,
+    "missing_peak_targets_within_demand_records": 0,
+    "missing_energy_targets_within_demand_records": 0,
+    "missing_maximum_overdrawal_values_in_demand_source": 231,
+    "incomplete_weather_days_in_integrated_range": 0,
+    "demand_values_interpolated_or_fabricated": false,
+    "weather_values_interpolated_or_fabricated": false,
+    "lag_and_rolling_features_use_current_day_demand": false
+  },
+  "modeling_notes": [
+    "Peak demand target is peak_demand_met_mw in MW.",
+    "Daily energy target is energy_met_mu in MU.",
+    "Same-day demand-side operational measures are retained for analysis but excluded from supervised feature files to reduce target leakage.",
+    "Weather features are actual historical observations. Future forecasting requires weather forecasts or an explicitly labelled climatology scenario.",
+    "Demand source ends on 2026-09-29, while weather source ends on 2026-10-24. No demand values are supplied after 2026-09-29.",
+    "Public-holiday flags are not generated because no official holiday calendar was included in the provided source files.",
+    "Model-ready CSV rows are strict complete cases: every selected feature and its target must be populated. Rows with any selected lag missing are excluded from these two modelling files."
+  ]
+}
